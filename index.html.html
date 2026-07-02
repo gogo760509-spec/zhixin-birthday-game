@@ -1,229 +1,752 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>智信生日幸運遊戲機</title>
 <style>
-*{box-sizing:border-box}
+:root{
+  --bg1:#fff0c4;
+  --bg2:#ffc0a9;
+  --bg3:#ec6f73;
+  --gold:#ffd66b;
+  --gold-deep:#c98725;
+  --cream:#fff8e8;
+  --red:#c63c45;
+  --red2:#ff6f61;
+  --wine:#6d2b2d;
+  --brown:#65391f;
+  --glass:rgba(255,255,255,.38);
+  --shadow:rgba(83,35,18,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
-  margin:0;width:100%;height:100%;overflow:hidden;
-  font-family:"Microsoft JhengHei",Arial,sans-serif;
-  color:#60331f;
-  background:linear-gradient(145deg,#fff1c8,#ffc3ad,#f27b7b);
+  margin:0;
+  width:100%;
+  min-height:100%;
+  overflow:hidden;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  color:var(--brown);
+  background:#f8b4a2;
 }
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;
-  background:radial-gradient(circle at top,rgba(255,255,255,.55),transparent 45%),
-             radial-gradient(circle at bottom,rgba(95,37,20,.18),transparent 60%);
+body{
+  height:100vh;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(255,255,255,.75),transparent 18%),
+    radial-gradient(circle at 82% 18%,rgba(255,236,165,.7),transparent 20%),
+    radial-gradient(circle at 55% 80%,rgba(255,255,255,.24),transparent 34%),
+    linear-gradient(145deg,var(--bg1),var(--bg2) 45%,var(--bg3));
 }
-.page{
-  display:none;position:relative;width:100vw;height:100vh;
-  padding:22px 16px;align-items:center;justify-content:center;text-align:center;
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(120deg,rgba(255,255,255,.28),transparent 36%,rgba(255,255,255,.12) 62%,transparent),
+    radial-gradient(circle at center,transparent 40%,rgba(100,32,24,.22));
+  z-index:0;
 }
-.page.active{display:flex;animation:fade .5s ease}
-@keyframes fade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
-.card{
-  width:min(94vw,420px);max-height:94vh;overflow:auto;
-  padding:22px 18px;border-radius:30px;
-  background:rgba(255,255,255,.48);
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 20px 45px rgba(91,43,21,.25);
-  backdrop-filter:blur(12px);
-}
-h1{font-size:28px;color:#7d2f25;margin:10px 0 14px}
-p{font-size:16px;line-height:1.75;margin:8px 0}
 button{
-  border:0;border-radius:999px;padding:14px 26px;margin-top:16px;
-  font-size:17px;font-weight:900;color:#66351f;
-  background:linear-gradient(135deg,#fff5b5,#f6bd4a,#fff1a4);
-  box-shadow:0 8px 0 #b36b2e,0 16px 28px rgba(82,39,18,.25);
+  border:none;
+  appearance:none;
+  padding:15px 28px;
+  border-radius:999px;
+  color:#613417;
+  font-weight:900;
+  font-size:17px;
+  letter-spacing:.5px;
+  background:linear-gradient(135deg,#fff5b5 0%,#ffd866 35%,#f3b13a 65%,#fff0a6 100%);
+  box-shadow:0 8px 0 #a96525,0 17px 30px rgba(84,42,16,.28),inset 0 1px 0 rgba(255,255,255,.8);
+  cursor:pointer;
 }
-button:active{transform:translateY(5px);box-shadow:0 3px 0 #b36b2e}
-button:disabled{opacity:.6}
+button:active{transform:translateY(5px);box-shadow:0 3px 0 #a96525,0 8px 16px rgba(84,42,16,.22)}
+button:disabled{opacity:.55;filter:grayscale(.3)}
+.page{
+  display:none;
+  position:relative;
+  width:100vw;
+  height:100vh;
+  padding:18px 14px;
+  z-index:2;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.page.active{display:flex;animation:pageIn .65s cubic-bezier(.2,.9,.2,1) both}
+@keyframes pageIn{
+  from{opacity:0;transform:scale(.985);filter:blur(10px)}
+  to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+.panel{
+  position:relative;
+  width:min(94vw,430px);
+  max-height:94vh;
+  overflow:auto;
+  padding:22px 18px 26px;
+  border-radius:34px;
+  background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,246,226,.26));
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 24px 55px var(--shadow),inset 0 0 36px rgba(255,255,255,.25);
+  backdrop-filter:blur(16px);
+}
+.panel::-webkit-scrollbar{width:0;height:0}
+h1{
+  margin:8px 0 12px;
+  font-size:28px;
+  line-height:1.25;
+  color:#7b2e25;
+  text-shadow:0 2px 0 rgba(255,255,255,.68);
+}
+h2{
+  margin:8px 0 10px;
+  font-size:22px;
+  color:#823226;
+}
+p{
+  margin:8px 0;
+  line-height:1.75;
+  font-size:16px;
+}
+.small{font-size:13px;opacity:.8}
 .hidden{display:none!important}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  margin:10px auto;
+  padding:8px 14px;
+  border-radius:999px;
+  color:#73351d;
+  font-weight:900;
+  background:rgba(255,246,198,.78);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 0 12px rgba(255,255,255,.45);
+}
 
-.decor span{
-  position:fixed;pointer-events:none;z-index:0;
+/* decor */
+#decor,#fxLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+#decor{z-index:1}
+#fxLayer{z-index:20}
+.particle{
+  position:absolute;
+  opacity:.9;
   animation:fall linear infinite;
 }
 @keyframes fall{
-  from{transform:translateY(-10vh) rotate(0);opacity:0}
-  20%{opacity:1}
-  to{transform:translateY(110vh) rotate(360deg);opacity:.2}
+  from{transform:translateY(-12vh) rotate(0);opacity:0}
+  12%{opacity:1}
+  to{transform:translateY(115vh) rotate(360deg);opacity:.15}
 }
+.balloon{
+  position:absolute;
+  width:42px;
+  height:54px;
+  border-radius:52% 52% 48% 48%;
+  opacity:.78;
+  animation:balloonFloat ease-in-out infinite;
+}
+.balloon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:52px;
+  width:1px;
+  height:36px;
+  background:rgba(93,49,26,.42);
+}
+@keyframes balloonFloat{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-22px) rotate(3deg)}
+}
+.light-string{
+  position:fixed;
+  top:14px;
+  left:4vw;
+  width:92vw;
+  display:flex;
+  justify-content:space-around;
+  z-index:1;
+}
+.light-string span{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#fff4ad;
+  box-shadow:0 0 18px #fff2a8;
+  animation:twinkle .7s infinite alternate;
+}
+.light-string span:nth-child(2n){animation-delay:.25s;background:#ffd0c4}
+.light-string span:nth-child(3n){animation-delay:.45s;background:#fff}
+@keyframes twinkle{to{opacity:.35;transform:scale(.72)}}
 
+/* loading */
+.logo-cake{
+  font-size:58px;
+  filter:drop-shadow(0 8px 18px rgba(121,56,25,.22));
+  animation:logoBounce 1s ease-in-out infinite alternate;
+}
+@keyframes logoBounce{to{transform:translateY(-10px) scale(1.05)}}
+.progress{
+  width:100%;
+  height:16px;
+  border-radius:999px;
+  overflow:hidden;
+  background:rgba(255,255,255,.38);
+  border:1px solid rgba(255,255,255,.66);
+  margin:18px 0 4px;
+}
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:linear-gradient(90deg,#fff4a8,#ffd25a,#f0a82c,#fff2a8);
+  animation:loadbar 2s ease forwards;
+}
+@keyframes loadbar{to{width:100%}}
+
+/* slot */
 .slot-machine{
-  width:100%;max-width:340px;margin:0 auto 16px;padding:18px 14px 24px;
-  border-radius:34px;position:relative;
-  background:linear-gradient(160deg,#b82f37,#ff7d68 55%,#8e252c);
-  border:8px solid #f7c85f;
-  box-shadow:0 20px 38px rgba(83,36,20,.36),inset 0 0 28px rgba(255,255,255,.22);
+  position:relative;
+  width:min(100%,360px);
+  margin:0 auto 16px;
+  padding:18px 13px 26px;
+  border-radius:36px;
+  background:
+    linear-gradient(160deg,#9c2d35,#ff7768 48%,#b6383e 75%,#7c2530);
+  border:9px solid var(--gold);
+  box-shadow:
+    0 22px 42px rgba(84,35,20,.38),
+    inset 0 0 36px rgba(255,255,255,.24),
+    inset 0 -18px 36px rgba(78,19,20,.22);
 }
-.lights{display:flex;justify-content:space-around;margin-bottom:12px}
-.lights span{
-  width:12px;height:12px;border-radius:50%;background:#fff6b8;
-  box-shadow:0 0 14px #fff;animation:blink .65s infinite alternate;
+.slot-machine::before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border-radius:26px;
+  border:2px dashed rgba(255,245,190,.38);
+  pointer-events:none;
 }
-@keyframes blink{to{opacity:.35;transform:scale(.75)}}
-.slot-title{font-size:15px;font-weight:900;color:#fff7c8;margin-bottom:10px}
+.slot-machine::after{
+  content:"";
+  position:absolute;
+  left:11%;
+  right:11%;
+  top:13px;
+  height:18px;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  pointer-events:none;
+}
+.machine-lights{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:space-around;
+  margin-bottom:10px;
+}
+.machine-lights span{
+  width:12px;height:12px;border-radius:50%;
+  background:#fff2a8;
+  box-shadow:0 0 15px #fff3a8;
+  animation:slotLight .65s infinite alternate;
+}
+.machine-lights span:nth-child(2n){animation-delay:.2s}
+.machine-lights span:nth-child(3n){animation-delay:.4s}
+@keyframes slotLight{to{opacity:.35;transform:scale(.65)}}
+.slot-title{
+  position:relative;
+  z-index:2;
+  margin:6px 0 12px;
+  font-weight:950;
+  font-size:16px;
+  letter-spacing:.5px;
+  color:#fff7c8;
+}
+.reels-frame{
+  position:relative;
+  z-index:2;
+  padding:10px;
+  border-radius:24px;
+  border:5px solid #fff0a4;
+  background:linear-gradient(180deg,#5d211e,#87372e);
+  box-shadow:inset 0 0 20px rgba(0,0,0,.2);
+}
 .reels{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-  padding:10px;border-radius:22px;background:#6b2e25;border:5px solid #fff0a2;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
 }
 .reel{
-  height:122px;border-radius:16px;background:#fff8ec;border:4px solid #fff;
-  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  position:relative;
+  height:130px;
+  overflow:hidden;
+  border-radius:18px;
+  background:linear-gradient(#fffdf6,#ffe6c2);
+  border:4px solid #fff;
+  box-shadow:inset 0 0 18px rgba(97,45,20,.2),0 8px 14px rgba(0,0,0,.12);
 }
-.reel img{
-  width:82px;height:98px;object-fit:cover;border-radius:8px;
-  background:#fff;border:6px solid white;box-shadow:0 8px 16px rgba(0,0,0,.18);
+.reel::before,.reel::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;
+  height:28px;
+  z-index:3;
+  pointer-events:none;
 }
-.reel.spinning img{animation:spinReel .07s linear infinite}
-@keyframes spinReel{
-  from{transform:translateY(-18px) scale(.95);filter:blur(1px)}
-  to{transform:translateY(20px) scale(1.04);filter:blur(2px)}
+.reel::before{top:0;background:linear-gradient(rgba(255,255,255,.92),transparent)}
+.reel::after{bottom:0;background:linear-gradient(transparent,rgba(255,255,255,.92))}
+.strip{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.tile{
+  height:122px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.polaroid-mini{
+  width:82px;
+  height:102px;
+  padding:5px 5px 17px;
+  border-radius:7px;
+  background:#fffaf1;
+  box-shadow:0 7px 12px rgba(70,31,16,.2);
+  transform:rotate(-2deg);
+}
+.polaroid-mini img{
+  width:100%;
+  height:74px;
+  object-fit:cover;
+  border-radius:4px;
+  display:block;
+  background:#fff4d8;
+}
+.polaroid-mini b{
+  display:block;
+  margin-top:3px;
+  font-size:9px;
+  color:#9a6440;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .handle{
-  position:absolute;right:-30px;top:86px;width:20px;height:92px;
-  background:#6f2d23;border-radius:20px;
+  position:absolute;
+  right:-27px;
+  top:93px;
+  width:20px;
+  height:98px;
+  border-radius:999px;
+  background:#78302a;
+  box-shadow:inset 0 0 8px rgba(255,255,255,.25);
 }
-.handle:before{
-  content:"";position:absolute;top:-25px;left:-14px;width:48px;height:48px;
-  border-radius:50%;background:linear-gradient(#fff3aa,#f6b741);border:4px solid #7b2f24;
+.handle::before{
+  content:"";
+  position:absolute;
+  left:-16px;
+  top:-28px;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff,#fff6a7 28%,#ffd450 70%);
+  border:5px solid #7b3028;
+  box-shadow:0 8px 16px rgba(74,28,16,.25);
 }
-.win-glow{animation:winGlow .35s ease infinite alternate}
-@keyframes winGlow{to{filter:drop-shadow(0 0 24px #fff7a8) brightness(1.2);transform:scale(1.015)}}
-.status{margin:10px 0;font-size:17px;font-weight:900;color:#7b2f24}
-.coin-row{font-size:28px;letter-spacing:2px;margin:12px 0}
+.status{
+  margin:10px 0;
+  font-size:17px;
+  font-weight:950;
+  color:#7b3324;
+}
+.win-glow{
+  animation:winGlow .35s ease infinite alternate;
+}
+@keyframes winGlow{
+  to{filter:drop-shadow(0 0 30px #fff7a8) brightness(1.18);transform:scale(1.012)}
+}
+.shake{animation:shake .34s ease 3}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+.slowzoom{animation:slowzoom .9s cubic-bezier(.15,.9,.25,1) both}
+@keyframes slowzoom{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.045)}
+  100%{transform:scale(1)}
+}
 
-.gacha{
-  width:280px;height:310px;margin:0 auto 18px;position:relative;border-radius:36px;
-  background:linear-gradient(160deg,#c83f3f,#ff806c 52%,#9d2f32);
-  border:8px solid #f7c85f;box-shadow:0 20px 42px rgba(83,36,20,.34);
+/* gacha */
+.gacha-machine{
+  position:relative;
+  width:292px;
+  height:326px;
+  margin:0 auto 16px;
+  border-radius:38px;
+  background:linear-gradient(160deg,#a92f3a,#ff7767 48%,#963037);
+  border:9px solid var(--gold);
+  box-shadow:0 22px 45px rgba(84,35,20,.34),inset 0 0 36px rgba(255,255,255,.24);
 }
-.gacha-glass{
-  position:absolute;top:25px;left:50%;transform:translateX(-50%);
-  width:190px;height:155px;border-radius:95px 95px 38px 38px;
-  background:rgba(255,255,255,.45);border:6px solid #fff4bd;
+.gacha-globe{
+  position:absolute;
+  top:24px;
+  left:50%;
+  width:202px;
+  height:160px;
+  transform:translateX(-50%);
+  border-radius:105px 105px 44px 44px;
+  background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.2));
+  border:6px solid #fff3bb;
+  overflow:hidden;
+  box-shadow:inset 0 0 25px rgba(255,255,255,.55);
 }
-.gacha-glass:before{
-  content:"🔴 🟡 🟠 🟣 🔵 🟢";position:absolute;width:160px;left:14px;top:55px;
-  font-size:24px;line-height:1.5;
+.gacha-ball{
+  position:absolute;
+  width:42px;height:42px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.8);
+  box-shadow:0 6px 12px rgba(80,35,16,.18);
 }
-.gacha-body{
-  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
-  width:185px;height:120px;border-radius:30px;background:linear-gradient(#ff7665,#bd3232);
+.gacha-ball:nth-child(1){left:22px;top:78px;background:#ff7676}
+.gacha-ball:nth-child(2){left:61px;top:92px;background:#ffd35c}
+.gacha-ball:nth-child(3){left:100px;top:70px;background:#74c4ff}
+.gacha-ball:nth-child(4){left:135px;top:98px;background:#99e27e}
+.gacha-ball:nth-child(5){left:78px;top:42px;background:#c99cff}
+.gacha-base{
+  position:absolute;
+  bottom:31px;
+  left:50%;
+  width:190px;
+  height:123px;
+  transform:translateX(-50%);
+  border-radius:31px;
+  background:linear-gradient(#ff7665,#bd3232);
   border:5px solid #fff0a2;
+  box-shadow:inset 0 -14px 25px rgba(80,22,22,.18);
 }
 .knob{
-  position:absolute;bottom:69px;left:50%;transform:translateX(-50%);
-  width:72px;height:72px;border-radius:50%;background:linear-gradient(#fff5b0,#f6ba44);
-  border:6px solid #7b2f24;z-index:3;
+  position:absolute;
+  bottom:72px;
+  left:50%;
+  width:76px;
+  height:76px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff8c2,#ffd050 48%,#d58b25);
+  border:6px solid #743026;
+  z-index:4;
+  box-shadow:0 8px 14px rgba(61,24,13,.25);
 }
-.gacha.spin .knob{animation:rotate .45s linear infinite}
-@keyframes rotate{to{transform:translateX(-50%) rotate(360deg)}}
+.gacha-machine.spinning .knob{animation:knobSpin .45s linear infinite}
+.gacha-machine.spinning .gacha-globe{animation:gachaShake .3s ease infinite}
+@keyframes knobSpin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes gachaShake{
+  0%,100%{transform:translateX(-50%) rotate(0)}
+  50%{transform:translateX(-50%) rotate(2deg)}
+}
+.coin-row{
+  margin:10px 0 6px;
+  font-size:29px;
+  letter-spacing:2px;
+}
+.capsule-stage{
+  margin-top:12px;
+}
 .capsule{
-  width:82px;height:82px;margin:16px auto 4px;border-radius:50%;
-  background:linear-gradient(90deg,#ff7979 0 50%,#fff2a8 50% 100%);
-  border:6px solid #fff;box-shadow:0 12px 24px rgba(0,0,0,.2);
-  cursor:pointer;animation:bounce .8s ease-in-out infinite alternate;
+  position:relative;
+  width:88px;
+  height:88px;
+  margin:14px auto 4px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#ff7979 0 50%,#fff0a8 50% 100%);
+  border:6px solid #fff;
+  box-shadow:0 12px 24px rgba(75,32,14,.22);
+  cursor:pointer;
+  animation:capsuleBounce .75s ease-in-out infinite alternate;
 }
-@keyframes bounce{to{transform:translateY(-10px)}}
-.capsule.open{animation:crack .7s ease forwards}
-@keyframes crack{
-  35%{transform:rotate(10deg) scale(1.15)}
-  70%{transform:rotate(-12deg) scale(1.2)}
-  100%{transform:scale(0);opacity:0}
+.capsule::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:8%;
+  right:8%;
+  height:4px;
+  background:rgba(118,53,31,.28);
+  transform:translateY(-50%);
+  border-radius:999px;
+}
+@keyframes capsuleBounce{to{transform:translateY(-10px) rotate(3deg)}}
+.capsule.open{animation:capsuleOpen .65s ease forwards}
+@keyframes capsuleOpen{
+  30%{transform:scale(1.12) rotate(10deg)}
+  65%{transform:scale(1.16) rotate(-12deg)}
+  100%{transform:scale(.1);opacity:0}
 }
 .gift-card{
-  display:none;padding:16px 12px;border-radius:24px;
-  background:rgba(255,255,255,.62);box-shadow:0 18px 36px rgba(92,44,23,.18);
+  display:none;
+  margin-top:14px;
+  padding:18px 14px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,248,225,.36));
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 36px rgba(92,44,23,.18);
 }
-.gift-card.show{display:block;animation:slideUp .55s ease both}
-@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.gift-card.show{display:block;animation:giftIn .6s cubic-bezier(.2,.9,.2,1) both}
+@keyframes giftIn{
+  from{opacity:0;transform:translateY(35px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.gift-icon{font-size:50px;margin-bottom:4px}
 
-.album{
-  width:300px;height:240px;margin:0 auto 14px;position:relative;
+/* album */
+.album-wrap{
+  position:relative;
+  width:310px;
+  height:260px;
+  margin:8px auto 14px;
+  perspective:900px;
 }
-.memory-photo{
-  position:absolute;left:50%;top:50%;width:220px;padding:10px 10px 32px;
-  background:#fffaf0;border-radius:5px;box-shadow:0 14px 28px rgba(73,35,18,.25);
+.album-cover{
+  position:absolute;
+  inset:6px 8px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#9c3138,#e7665b);
+  border:7px solid #ffd66b;
+  box-shadow:0 18px 35px rgba(68,28,15,.25);
+  transform-origin:left;
+  animation:bookOpen 1.2s ease forwards;
+}
+.album-cover::after{
+  content:"OUR MEMORIES";
+  position:absolute;
+  left:0;right:0;top:48%;
+  color:#fff7c8;
+  font-weight:950;
+  letter-spacing:1px;
+}
+@keyframes bookOpen{to{transform:rotateY(-72deg)}}
+.memory-card{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:232px;
+  padding:10px 10px 34px;
+  background:#fffaf1;
+  border-radius:7px;
+  box-shadow:0 15px 30px rgba(75,32,14,.24);
   transform:translate(-50%,-50%) rotate(-3deg);
+  animation:memoryFloat 2.2s ease-in-out infinite alternate;
 }
-.memory-photo img{width:100%;height:150px;object-fit:cover;border-radius:4px}
-.memory-photo span{position:absolute;left:0;right:0;bottom:8px;font-size:13px;color:#8a5a3c}
-.polaroid{
-  position:absolute;right:10px;top:68px;z-index:4;width:112px;padding:8px 8px 25px;
-  background:#fffaf0;border-radius:5px;box-shadow:0 13px 28px rgba(73,35,18,.26);
-  transform:rotate(7deg);animation:polaroidFloat 3.5s ease-in-out infinite;
+.memory-card img{
+  width:100%;
+  height:158px;
+  object-fit:cover;
+  display:block;
+  border-radius:5px;
+  background:#fff4d8;
 }
-.polaroid img{width:100%;height:92px;object-fit:cover;border-radius:3px}
-.polaroid span{position:absolute;left:0;right:0;bottom:6px;font-size:12px;color:#8a5a3c}
+.memory-card span{
+  position:absolute;
+  left:0;right:0;bottom:8px;
+  font-size:13px;
+  color:#8e5a3b;
+}
+@keyframes memoryFloat{
+  to{transform:translate(-50%,-52%) rotate(2deg) scale(1.025)}
+}
+
+/* final */
+.polaroid-float{
+  position:absolute;
+  right:9px;
+  top:68px;
+  z-index:4;
+  width:116px;
+  padding:8px 8px 26px;
+  border-radius:6px;
+  background:#fffaf1;
+  box-shadow:0 14px 30px rgba(68,28,15,.25);
+  transform:rotate(7deg);
+  animation:polaroidFloat 3.4s ease-in-out infinite;
+}
+.polaroid-float img{
+  width:100%;
+  height:94px;
+  object-fit:cover;
+  display:block;
+  border-radius:4px;
+  background:#fff4d8;
+}
+.polaroid-float span{
+  position:absolute;
+  left:0;right:0;bottom:6px;
+  font-size:12px;
+  color:#8e5a3b;
+}
 @keyframes polaroidFloat{
   0%,100%{transform:rotate(7deg) translateY(0)}
-  50%{transform:rotate(4deg) translateY(-12px)}
+  50%{transform:rotate(3deg) translateY(-13px)}
+}
+
+/* effects */
+.toast{
+  position:fixed;
+  left:50%;
+  top:calc(18px + env(safe-area-inset-top));
+  width:min(90vw,350px);
+  padding:12px 16px;
+  border-radius:18px;
+  transform:translateX(-50%) translateY(-90px);
+  background:linear-gradient(135deg,#fff7c7,#ffd865);
+  color:#6a351a;
+  font-weight:950;
+  box-shadow:0 12px 28px rgba(72,34,14,.22);
+  z-index:60;
+  opacity:0;
+}
+.toast.show{animation:toastIn 2.1s ease forwards}
+@keyframes toastIn{
+  10%,80%{opacity:1;transform:translateX(-50%) translateY(0)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-90px)}
 }
 .confetti{
-  position:fixed;width:8px;height:14px;z-index:10;pointer-events:none;
+  position:fixed;
+  width:9px;
+  height:15px;
+  z-index:30;
+  pointer-events:none;
+  animation:confettiFly .95s ease-out forwards;
 }
 @keyframes confettiFly{
-  to{transform:translate(var(--x),var(--y)) rotate(760deg);opacity:0}
+  to{transform:translate(var(--x),var(--y)) rotate(780deg);opacity:0}
 }
-.toast{
-  position:fixed;left:50%;top:24px;transform:translateX(-50%) translateY(-80px);
-  z-index:50;width:min(90vw,340px);padding:12px 16px;border-radius:18px;
-  color:#6b351f;font-weight:900;background:linear-gradient(135deg,#fff7c7,#f7c85f);
-  box-shadow:0 12px 28px rgba(72,34,14,.22);opacity:0;
+.coin-fx{
+  position:fixed;
+  z-index:32;
+  pointer-events:none;
+  font-size:25px;
+  animation:coinFly 1.1s ease-out forwards;
 }
-.toast.show{animation:toast 2.1s ease forwards}
-@keyframes toast{
-  10%,80%{opacity:1;transform:translateX(-50%) translateY(0)}
-  100%{opacity:0;transform:translateX(-50%) translateY(-80px)}
+@keyframes coinFly{
+  to{transform:translate(var(--x),var(--y)) rotate(540deg) scale(.3);opacity:0}
+}
+.firework{
+  position:fixed;
+  width:9px;height:9px;
+  border-radius:50%;
+  background:#fff;
+  z-index:25;
+  animation:boom 1.1s ease-out infinite;
+}
+@keyframes boom{
+  from{box-shadow:0 0 0 #fff;transform:scale(.4);opacity:1}
+  to{
+    box-shadow:34px 0 #fff1a8,-34px 0 #ff8a73,0 34px #fff,
+    0 -34px #ffd56b,24px 24px #ff6b6b,-24px -24px #fff,
+    24px -24px #fff2a8,-24px 24px #ffd1c1;
+    transform:scale(1.55);opacity:0;
+  }
+}
+.sound-toggle{
+  position:fixed;
+  right:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:70;
+  width:46px;
+  height:46px;
+  padding:0;
+  margin:0;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+
+/* fallback image style */
+img.broken{
+  object-fit:contain!important;
+  padding:8px;
+  background:#fff4d8;
+}
+
+@media (max-height:720px){
+  .panel{padding:18px 16px}
+  h1{font-size:24px}
+  p{font-size:15px}
+  .slot-machine{max-width:330px}
+  .reel{height:118px}
+  .gacha-machine{transform:scale(.92);margin:-8px auto 0}
 }
 </style>
 </head>
 
 <body>
-<div class="decor" id="decor"></div>
+<div id="decor"></div>
+<div id="fxLayer"></div>
+<div class="light-string">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
 <div id="toast" class="toast"></div>
+<button id="soundToggle" class="sound-toggle" onclick="toggleSound()">🔊</button>
 
 <section id="loading" class="page active">
-  <div class="card">
-    <h1>🎂 智信生日幸運遊戲機</h1>
-    <p>Loading... 正在準備生日驚喜</p>
+  <div class="panel">
+    <div class="logo-cake">🎂</div>
+    <h1>智信生日幸運遊戲機</h1>
+    <p>正在準備今天的小驚喜...</p>
+    <div class="progress"><i></i></div>
+    <p class="small">Loading Birthday Magic...</p>
   </div>
 </section>
 
 <section id="intro" class="page">
-  <div class="card">
+  <div class="panel">
     <div class="slot-machine">
-      <div class="lights"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="machine-lights"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="slot-title">LUCKY BIRTHDAY SLOT</div>
-      <div class="reels">
-        <div class="reel"><img src="slot1.jpg"></div>
-        <div class="reel"><img src="slot2.jpg"></div>
-        <div class="reel"><img src="target.jpg"></div>
+      <div class="reels-frame">
+        <div class="reels">
+          <div class="reel"><div class="strip"><div class="tile"><div class="polaroid-mini"><img src="img1.jpg.jpg"><b>LUCKY</b></div></div></div></div>
+          <div class="reel"><div class="strip"><div class="tile"><div class="polaroid-mini"><img src="img2.jpg.jpg"><b>PHOTO</b></div></div></div></div>
+          <div class="reel"><div class="strip"><div class="tile"><div class="polaroid-mini"><img src="img2.jpg.jpg"><b>TARGET</b></div></div></div></div>
+        </div>
       </div>
       <div class="handle"></div>
     </div>
     <h1>🎉 Happy Birthday 智信！</h1>
     <p>今天是你的生日，<br>維柔準備了一點小驚喜。</p>
     <p>想抽生日禮物之前，<br>你必須先完成幸運拉霸挑戰。</p>
-    <p>只要成功拉出今天的幸運照片，<br>就能獲得 🪙×5 生日金幣！</p>
+    <p>只要成功拉出今天的幸運照片，<br>就能獲得 <b>🪙×5 生日金幣</b>！</p>
     <button onclick="go('slot')">開始挑戰</button>
   </div>
 </section>
 
 <section id="slot" class="page">
-  <div class="card">
+  <div class="panel">
     <div id="slotMachine" class="slot-machine">
-      <div class="lights"><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="slot-title">三格都是幸運照片才中獎</div>
-      <div class="reels">
-        <div class="reel" id="reelBox1"><img id="reel1" src="slot1.jpg"></div>
-        <div class="reel" id="reelBox2"><img id="reel2" src="slot2.jpg"></div>
-        <div class="reel" id="reelBox3"><img id="reel3" src="slot3.jpg"></div>
+      <div class="machine-lights"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="slot-title">三格都是 img2.jpg.jpg 才中獎</div>
+      <div class="reels-frame">
+        <div class="reels">
+          <div class="reel"><div class="strip" id="strip0"></div></div>
+          <div class="reel"><div class="strip" id="strip1"></div></div>
+          <div class="reel"><div class="strip" id="strip2"></div></div>
+        </div>
       </div>
       <div class="handle"></div>
     </div>
@@ -235,10 +758,12 @@ button:disabled{opacity:.6}
 </section>
 
 <section id="gachaIntro" class="page">
-  <div class="card">
-    <div class="gacha">
-      <div class="gacha-glass"></div>
-      <div class="gacha-body"></div>
+  <div class="panel">
+    <div class="gacha-machine">
+      <div class="gacha-globe">
+        <div class="gacha-ball"></div><div class="gacha-ball"></div><div class="gacha-ball"></div><div class="gacha-ball"></div><div class="gacha-ball"></div>
+      </div>
+      <div class="gacha-base"></div>
       <div class="knob"></div>
     </div>
     <h1>金幣已解鎖！</h1>
@@ -249,23 +774,26 @@ button:disabled{opacity:.6}
 </section>
 
 <section id="gachaGame" class="page">
-  <div class="card">
-    <div id="gachaMachine" class="gacha">
-      <div class="gacha-glass"></div>
-      <div class="gacha-body"></div>
+  <div class="panel">
+    <div id="gachaMachine" class="gacha-machine">
+      <div class="gacha-globe">
+        <div class="gacha-ball"></div><div class="gacha-ball"></div><div class="gacha-ball"></div><div class="gacha-ball"></div><div class="gacha-ball"></div>
+      </div>
+      <div class="gacha-base"></div>
       <div class="knob"></div>
     </div>
     <div id="coinStatus" class="status"></div>
-    <div id="collectStatus">🎁 禮物收藏 0/5</div>
+    <div id="collectStatus" class="badge">🎁 禮物收藏 0/5</div>
     <button id="coinBtn" onclick="dropCapsule()">投入金幣</button>
 
-    <div id="capsuleArea" class="hidden">
+    <div id="capsuleStage" class="capsule-stage hidden">
       <p>點擊扭蛋打開禮物！</p>
       <div id="capsule" class="capsule" onclick="openGift()"></div>
     </div>
 
     <div id="giftCard" class="gift-card">
-      <h1 id="giftTitle"></h1>
+      <div id="giftIcon" class="gift-icon"></div>
+      <h2 id="giftTitle"></h2>
       <p><b>恭喜獲得！</b></p>
       <p id="giftDesc"></p>
       <button onclick="acceptGift()">收下</button>
@@ -274,11 +802,12 @@ button:disabled{opacity:.6}
 </section>
 
 <section id="memory" class="page">
-  <div class="card">
+  <div class="panel">
     <h1>回憶相簿 📖</h1>
-    <div class="album">
-      <div class="memory-photo">
-        <img id="memoryImg" src="memory1.jpg" alt="memory">
+    <div class="album-wrap">
+      <div class="album-cover"></div>
+      <div class="memory-card">
+        <img id="memoryImg" src="img1.jpg.jpg" alt="memory">
         <span id="memoryText">Memory 1</span>
       </div>
     </div>
@@ -287,11 +816,11 @@ button:disabled{opacity:.6}
 </section>
 
 <section id="final" class="page">
-  <div class="polaroid">
-    <img src="couple.jpg" alt="合照">
+  <div class="polaroid-float">
+    <img src="img1.jpg.jpg" alt="合照">
     <span>Our Memory ♡</span>
   </div>
-  <div class="card">
+  <div class="panel">
     <h1>信信，生日快樂 ❤️</h1>
     <p>希望今天這個小遊戲，<br>能讓你玩得開心，<br>也為你的生日增添一點驚喜！</p>
     <p>祝你生日快樂、身體健康，<br>每天都平安順心。</p>
@@ -301,24 +830,40 @@ button:disabled{opacity:.6}
 </section>
 
 <script>
+/* ========= 可調整設定區 =========
+   你的資料夾目前是 img3.jpg.jpg，所以這裡已經幫你改成 img3.jpg.jpg。
+   若你改成 jpg，這裡也要改回 slot3.jpg。
+*/
 const CONFIG = {
-  slotImages:["slot1.jpg","slot2.jpg","slot3.jpg","slot4.jpg","slot5.jpg","target.jpg"],
-  targetImage:"target.jpg",
-  maxSlotTries:5,
-  coins:5,
-  memoryImages:["memory1.jpg","memory2.jpg","memory3.jpg","memory4.jpg","memory5.jpg"],
-  gifts:[
-    {title:"🍺 一手啤酒",desc:"維柔送你一手啤酒。今天就好好放鬆一下！"},
-    {title:"🍽️ 一頓大餐",desc:"維柔請你去吃一頓大餐，想吃什麼你決定。"},
-    {title:"💆 免費按摩 10 分鐘",desc:"恭喜獲得維柔限定按摩服務，時間 10 分鐘。"},
-    {title:"🍻 酒精之旅",desc:"維柔載你去酒精之旅，負責開車，讓你安心享受。"},
-    {title:"🐠 維柔買魚給你養",desc:"恭喜獲得可愛觀賞魚一隻，讓生活多一點療癒感。"},
-    {title:"✈️ 出國任務卡",desc:"命運指定：智信帶維柔出國一次。"},
-    {title:"👜 包包任務卡",desc:"命運指定：智信送維柔一個包包。"},
-    {title:"💌 紅包任務卡",desc:"命運指定：智信包紅包給維柔。"},
-    {title:"🍲 請吃飯任務卡",desc:"命運指定：智信請維柔吃一餐。"}
+  slotImages: [
+    "img1.jpg.jpg",
+    "img2.jpg.jpg",
+    "img3.jpg.jpg",
+    "img4.jpg.jpg",
+    "img5.jpg.jpg",
+    "img2.jpg.jpg"
+  ],
+  targetImage: "img2.jpg.jpg",
+  maxSlotTries: 5,
+  coins: 5,
+  couplePhoto: "img1.jpg.jpg",
+  memoryImages: [
+    "img1.jpg.jpg",
+    "img2.jpg.jpg"
+  ],
+  gifts: [
+    { icon:"🍺", title:"一手啤酒", desc:"維柔送你一手啤酒。今天就好好放鬆一下！" },
+    { icon:"🍽️", title:"一頓大餐", desc:"維柔請你去吃一頓大餐，想吃什麼你決定。" },
+    { icon:"💆", title:"免費按摩 10 分鐘", desc:"恭喜獲得維柔限定按摩服務，時間 10 分鐘。" },
+    { icon:"🍻", title:"酒精之旅", desc:"維柔載你去酒精之旅，負責開車，讓你安心享受。" },
+    { icon:"🐠", title:"維柔買魚給你養", desc:"恭喜獲得可愛觀賞魚一隻，讓生活多一點療癒感。" },
+    { icon:"✈️", title:"出國任務卡", desc:"命運指定：智信帶維柔出國一次。" },
+    { icon:"👜", title:"包包任務卡", desc:"命運指定：智信送維柔一個包包。" },
+    { icon:"💌", title:"紅包任務卡", desc:"命運指定：智信包紅包給維柔。" },
+    { icon:"🍲", title:"請吃飯任務卡", desc:"命運指定：智信請維柔吃一餐。" }
   ]
 };
+/* ================================= */
 
 let slotTries = CONFIG.maxSlotTries;
 let slotWon = false;
@@ -327,198 +872,319 @@ let collected = 0;
 let giftPool = shuffle([...CONFIG.gifts]).slice(0, CONFIG.coins);
 let currentGift = null;
 let audioCtx = null;
+let bgmTimer = null;
+let soundOn = true;
+let memoryPlayed = false;
 
-window.onload = function(){
-  setupImageFallbacks();
+window.addEventListener("load", () => {
   createDecor();
+  prepareImages();
+  buildInitialReels();
   updateCoins();
-  setTimeout(()=>go("intro"),1200);
-};
+  setTimeout(() => {
+    go("intro");
+    toast("🎂 生日遊戲準備完成！");
+  }, 2200);
+});
 
-function setupImageFallbacks(){
-  document.querySelectorAll("img").forEach(img=>{
-    img.onerror = function(){
-      this.onerror = null;
-      this.src = makeFallback(this.getAttribute("src") || "照片");
-    };
+function prepareImages(){
+  document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => {
+      const original = img.getAttribute("src") || "照片";
+      img.classList.add("broken");
+      img.src = fallbackSVG(original);
+    }, { once:true });
   });
+  const couple = document.querySelector(".polaroid-float img");
+  if(couple) couple.src = CONFIG.couplePhoto;
 }
 
-function makeFallback(text){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="360">
-    <rect width="100%" height="100%" rx="24" fill="#fff4d6"/>
-    <text x="50%" y="46%" text-anchor="middle" font-size="28" fill="#8a4a2c">📷</text>
-    <text x="50%" y="58%" text-anchor="middle" font-size="22" fill="#8a4a2c">${text}</text>
+function fallbackSVG(label){
+  const safe = String(label).replace(/[<>&'"]/g,"");
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="320" height="380">
+    <rect width="100%" height="100%" rx="24" fill="#fff4d8"/>
+    <circle cx="160" cy="140" r="52" fill="#ffd66b"/>
+    <text x="160" y="154" text-anchor="middle" font-size="54">📷</text>
+    <text x="160" y="240" text-anchor="middle" font-family="Arial" font-size="24" fill="#8a4a2c">${safe}</text>
+    <text x="160" y="278" text-anchor="middle" font-family="Arial" font-size="18" fill="#aa7652">請確認照片檔名</text>
   </svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
 function go(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-  if(id==="memory") playMemoryAlbum();
-  if(id==="final") burstConfetti();
+  sound("button");
+  startBGM();
+  if(id === "gachaIntro") toast("🪙 金幣已解鎖！");
+  if(id === "memory") playMemoryAlbum();
+  if(id === "final"){
+    createFireworks();
+    burstConfetti(50);
+    toast("🎉 生日祝福已送達！");
+  }
 }
 
-function spinSlot(){
-  if(slotWon || slotTries<=0) return;
+function buildInitialReels(){
+  for(let i=0;i<3;i++){
+    setReelStrip(i, [CONFIG.slotImages[i], CONFIG.slotImages[(i+1)%CONFIG.slotImages.length], CONFIG.slotImages[(i+2)%CONFIG.slotImages.length]], 0);
+  }
+}
 
-  const spinBtn = document.getElementById("spinBtn");
-  const machine = document.getElementById("slotMachine");
-  const reelBoxes = [reelBox1,reelBox2,reelBox3];
-  const reelImgs = [reel1,reel2,reel3];
+function setReelStrip(index, images, offsetY, animate=false, duration=1000){
+  const strip = document.getElementById("strip"+index);
+  strip.innerHTML = images.map(src => tileHTML(src)).join("");
+  strip.style.transition = "none";
+  strip.style.transform = `translateY(${offsetY}px)`;
+  if(animate){
+    requestAnimationFrame(() => {
+      strip.style.transition = `transform ${duration}ms cubic-bezier(.13,.85,.18,1)`;
+      strip.style.transform = `translateY(${-122*(images.length-1)}px)`;
+    });
+  }
+  attachImageFallbacks(strip);
+}
 
-  spinBtn.disabled = true;
-  sound(180);
-  machine.classList.add("win-glow");
-  reelBoxes.forEach(b=>b.classList.add("spinning"));
+function tileHTML(src){
+  return `
+    <div class="tile">
+      <div class="polaroid-mini">
+        <img src="${src}" alt="${src}">
+        <b>${src}</b>
+      </div>
+    </div>
+  `;
+}
 
-  const timers = reelImgs.map((img,idx)=>setInterval(()=>{
-    img.src = randomItem(CONFIG.slotImages);
-  },70 + idx*12));
-
-  slotTries--;
-  const forceWin = slotTries === 0;
-  const naturalWin = Math.random() < 0.2;
-  const shouldWin = forceWin || naturalWin;
-
-  const results = shouldWin
-    ? [CONFIG.targetImage,CONFIG.targetImage,CONFIG.targetImage]
-    : generateLoseResult();
-
-  stopReel(0,1000,results,timers,reelBoxes,reelImgs);
-  stopReel(1,1350,results,timers,reelBoxes,reelImgs);
-  stopReel(2,1700,results,timers,reelBoxes,reelImgs,()=>{
-    machine.classList.remove("win-glow");
-    slotStatus.textContent = `🎰 剩餘次數：${slotTries}`;
-    const isWin = results.every(x=>x===CONFIG.targetImage);
-
-    if(isWin){
-      slotWon = true;
-      sound(900);
-      machine.classList.add("win-glow");
-      burstConfetti();
-      slotMsg.innerHTML = "🎉 恭喜！<br>成功拉中今天的幸運照片！<br><br><span style='font-size:28px'>🪙🪙🪙🪙🪙</span><br><b>生日金幣 ×5</b>";
-      spinBtn.classList.add("hidden");
-      toGachaBtn.classList.remove("hidden");
-      toast("🎉 挑戰成功！");
-    }else{
-      sound(240);
-      slotMsg.innerHTML = "差一點點！<br>幸運快來了～";
-      spinBtn.disabled = false;
-    }
+function attachImageFallbacks(root){
+  root.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => {
+      const original = img.getAttribute("src") || "照片";
+      img.classList.add("broken");
+      img.src = fallbackSVG(original);
+    }, { once:true });
   });
 }
 
-function stopReel(index,delay,results,timers,reelBoxes,reelImgs,callback){
-  setTimeout(()=>{
-    clearInterval(timers[index]);
-    reelBoxes[index].classList.remove("spinning");
-    reelImgs[index].src = results[index];
-    if(callback) callback();
-  },delay);
+function spinSlot(){
+  if(slotWon || slotTries <= 0) return;
+
+  const spinBtn = document.getElementById("spinBtn");
+  const machine = document.getElementById("slotMachine");
+  spinBtn.disabled = true;
+  machine.classList.add("shake");
+  sound("slot");
+
+  slotTries--;
+  const shouldWin = slotTries === 0 || Math.random() < 0.18;
+  const results = shouldWin
+    ? [CONFIG.targetImage, CONFIG.targetImage, CONFIG.targetImage]
+    : generateLoseResult();
+
+  for(let i=0;i<3;i++){
+    const longList = [];
+    for(let k=0;k<18 + i*4;k++){
+      longList.push(randomItem(CONFIG.slotImages));
+    }
+    longList.push(results[i]);
+    setReelStrip(i, longList, 0, true, 1050 + i*360);
+  }
+
+  setTimeout(() => sound("tick"), 1050);
+  setTimeout(() => sound("tick"), 1410);
+  setTimeout(() => sound("tick"), 1770);
+
+  setTimeout(() => {
+    machine.classList.remove("shake");
+    document.getElementById("slotStatus").textContent = `🎰 剩餘次數：${slotTries}`;
+    const isWin = results.every(x => x === CONFIG.targetImage);
+
+    if(isWin){
+      slotWon = true;
+      machine.classList.add("win-glow","slowzoom");
+      sound("win");
+      burstConfetti(58);
+      flyCoins(24);
+      toast("🎉 挑戰成功！");
+      document.getElementById("slotMsg").innerHTML =
+        "🎉 恭喜！<br>成功拉中今天的幸運照片！<br><br><span style='font-size:28px'>🪙🪙🪙🪙🪙</span><br><b>生日金幣 ×5</b>";
+      document.getElementById("spinBtn").classList.add("hidden");
+      document.getElementById("toGachaBtn").classList.remove("hidden");
+    }else{
+      sound("lose");
+      document.getElementById("slotMsg").innerHTML = "差一點點！<br>幸運快來了～";
+      spinBtn.disabled = false;
+    }
+  }, 2250);
 }
 
 function generateLoseResult(){
   let r;
   do{
-    r = [randomItem(CONFIG.slotImages),randomItem(CONFIG.slotImages),randomItem(CONFIG.slotImages)];
-  }while(r.every(x=>x===CONFIG.targetImage));
+    r = [randomItem(CONFIG.slotImages), randomItem(CONFIG.slotImages), randomItem(CONFIG.slotImages)];
+  }while(r.every(x => x === CONFIG.targetImage));
   return r;
 }
 
 function dropCapsule(){
-  if(coins<=0) return;
-  sound(600);
+  if(coins <= 0) return;
+  sound("coin");
+  sound("gacha");
   coins--;
   updateCoins();
-  coinBtn.classList.add("hidden");
-  gachaMachine.classList.add("spin");
-  setTimeout(()=>{
-    gachaMachine.classList.remove("spin");
-    capsuleArea.classList.remove("hidden");
-  },900);
+
+  document.getElementById("coinBtn").classList.add("hidden");
+  const gacha = document.getElementById("gachaMachine");
+  gacha.classList.add("spinning");
+
+  setTimeout(() => {
+    gacha.classList.remove("spinning");
+    document.getElementById("capsuleStage").classList.remove("hidden");
+    toast("🎁 扭蛋掉落！");
+  }, 1000);
 }
 
 function openGift(){
-  capsule.classList.add("open");
-  sound(760);
+  const cap = document.getElementById("capsule");
+  if(cap.classList.contains("open")) return;
+  cap.classList.add("open");
+  sound("open");
   currentGift = giftPool.shift();
-  setTimeout(()=>{
-    capsuleArea.classList.add("hidden");
-    giftTitle.textContent = currentGift.title;
-    giftDesc.textContent = currentGift.desc;
-    giftCard.classList.add("show");
-    burstConfetti();
-  },720);
+
+  setTimeout(() => {
+    document.getElementById("capsuleStage").classList.add("hidden");
+    document.getElementById("giftIcon").textContent = currentGift.icon;
+    document.getElementById("giftTitle").textContent = currentGift.title;
+    document.getElementById("giftDesc").textContent = currentGift.desc;
+    document.getElementById("giftCard").classList.add("show");
+    burstConfetti(34);
+  }, 700);
 }
 
 function acceptGift(){
   collected++;
   updateCoins();
-  giftCard.classList.remove("show");
-  capsule.classList.remove("open");
+  document.getElementById("giftCard").classList.remove("show");
+  const cap = document.getElementById("capsule");
+  cap.classList.remove("open");
 
-  if(coins<=0){
-    setTimeout(()=>go("memory"),700);
+  toast(`🎁 禮物收藏 ${collected}/${CONFIG.coins}`);
+
+  if(coins <= 0){
+    setTimeout(() => go("memory"), 800);
   }else{
-    coinBtn.classList.remove("hidden");
+    document.getElementById("coinBtn").classList.remove("hidden");
   }
 }
 
 function updateCoins(){
-  if(document.getElementById("coinStatus")){
-    coinStatus.textContent = "剩餘金幣：" + ("🪙".repeat(coins) || "0");
-  }
-  if(document.getElementById("collectStatus")){
-    collectStatus.textContent = `🎁 禮物收藏 ${collected}/${CONFIG.coins}`;
-  }
+  const coinStatus = document.getElementById("coinStatus");
+  const collectStatus = document.getElementById("collectStatus");
+  if(coinStatus) coinStatus.textContent = "剩餘金幣：" + ("🪙".repeat(coins) || "0");
+  if(collectStatus) collectStatus.textContent = `🎁 禮物收藏 ${collected}/${CONFIG.coins}`;
 }
 
 function playMemoryAlbum(){
+  if(memoryPlayed) return;
+  memoryPlayed = true;
+  const img = document.getElementById("memoryImg");
+  const txt = document.getElementById("memoryText");
   let index = 0;
-  memoryImg.src = CONFIG.memoryImages[0];
-  memoryText.textContent = "Memory 1";
-  const timer = setInterval(()=>{
+
+  img.src = CONFIG.memoryImages[0] || CONFIG.couplePhoto;
+  txt.textContent = `Memory ${index+1}`;
+
+  const list = CONFIG.memoryImages.length ? CONFIG.memoryImages : [CONFIG.couplePhoto];
+
+  const timer = setInterval(() => {
     index++;
-    if(index >= CONFIG.memoryImages.length){
+    if(index >= list.length){
       clearInterval(timer);
-      setTimeout(()=>go("final"),1000);
+      setTimeout(() => go("final"), 1200);
       return;
     }
-    memoryImg.style.opacity = "0";
-    setTimeout(()=>{
-      memoryImg.src = CONFIG.memoryImages[index];
-      memoryText.textContent = `Memory ${index+1}`;
-      memoryImg.style.opacity = "1";
-    },250);
-  },1800);
+    img.style.transition = "opacity .25s ease, transform .25s ease";
+    img.style.opacity = "0";
+    img.style.transform = "scale(.96)";
+    setTimeout(() => {
+      img.src = list[index];
+      txt.textContent = `Memory ${index+1}`;
+      img.style.opacity = "1";
+      img.style.transform = "scale(1)";
+      sound("page");
+    }, 280);
+  }, 1900);
 }
 
+/* effects */
 function createDecor(){
-  for(let i=0;i<30;i++){
-    const s = document.createElement("span");
-    s.textContent = ["✨","🎊","⭐","💛"][i%4];
-    s.style.left = Math.random()*100+"vw";
-    s.style.top = "-30px";
-    s.style.animationDuration = (4+Math.random()*5)+"s";
-    s.style.animationDelay = Math.random()*5+"s";
-    document.getElementById("decor").appendChild(s);
+  const decor = document.getElementById("decor");
+  const symbols = ["✨","⭐","🎊","💛","🎉"];
+  for(let i=0;i<36;i++){
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.textContent = symbols[i % symbols.length];
+    p.style.left = Math.random()*100 + "vw";
+    p.style.top = "-40px";
+    p.style.fontSize = (13 + Math.random()*13) + "px";
+    p.style.animationDuration = (5 + Math.random()*6) + "s";
+    p.style.animationDelay = Math.random()*6 + "s";
+    decor.appendChild(p);
+  }
+  const colors = ["#ff9f9f","#ffd56b","#ffb56b","#fff0a5","#ff7c7c","#f7c85f"];
+  for(let i=0;i<7;i++){
+    const b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = (4 + i*15) + "vw";
+    b.style.top = (13 + Math.random()*57) + "vh";
+    b.style.background = `linear-gradient(#fff, ${colors[i % colors.length]})`;
+    b.style.animationDuration = (4.5 + Math.random()*2.5) + "s";
+    b.style.animationDelay = Math.random()*3 + "s";
+    decor.appendChild(b);
   }
 }
 
-function burstConfetti(){
-  for(let i=0;i<34;i++){
+function burstConfetti(count=36){
+  const layer = document.getElementById("fxLayer");
+  for(let i=0;i<count;i++){
     const c = document.createElement("div");
     c.className = "confetti";
     c.style.left = "50vw";
     c.style.top = "46vh";
-    c.style.background = ["#fff1a8","#ff7c7c","#f6c65b","#ffffff","#ffb56b"][i%5];
-    c.style.animation = "confettiFly .95s ease-out forwards";
-    c.style.setProperty("--x",(Math.random()*280-140)+"px");
-    c.style.setProperty("--y",(Math.random()*-260-40)+"px");
-    document.body.appendChild(c);
-    setTimeout(()=>c.remove(),1000);
+    c.style.background = ["#fff1a8","#ff7c7c","#f6c65b","#ffffff","#ffb56b","#ffdbef"][i%6];
+    c.style.setProperty("--x", (Math.random()*310 - 155) + "px");
+    c.style.setProperty("--y", (Math.random()*-280 - 35) + "px");
+    layer.appendChild(c);
+    setTimeout(() => c.remove(), 1050);
+  }
+}
+
+function flyCoins(count=20){
+  const layer = document.getElementById("fxLayer");
+  for(let i=0;i<count;i++){
+    const coin = document.createElement("div");
+    coin.className = "coin-fx";
+    coin.textContent = "🪙";
+    coin.style.left = "50vw";
+    coin.style.top = "45vh";
+    coin.style.setProperty("--x", (Math.random()*300 - 150) + "px");
+    coin.style.setProperty("--y", (Math.random()*-260 - 30) + "px");
+    layer.appendChild(coin);
+    setTimeout(() => coin.remove(), 1150);
+  }
+}
+
+function createFireworks(){
+  const layer = document.getElementById("fxLayer");
+  for(let i=0;i<12;i++){
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = (10 + Math.random()*80) + "vw";
+    f.style.top = (10 + Math.random()*50) + "vh";
+    f.style.animationDelay = Math.random()*1.5 + "s";
+    layer.appendChild(f);
+    setTimeout(() => f.remove(), 5200);
   }
 }
 
@@ -530,22 +1196,79 @@ function toast(msg){
   t.classList.add("show");
 }
 
-function sound(freq){
+/* simple sound */
+function sound(type){
+  if(!soundOn) return;
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const map = {
+      button:[520,.06,.13,"sine"],
+      slot:[160,.035,.22,"sawtooth"],
+      tick:[420,.05,.09,"square"],
+      lose:[220,.05,.2,"sine"],
+      win:[880,.08,.32,"triangle"],
+      coin:[660,.07,.14,"sine"],
+      gacha:[310,.045,.24,"sawtooth"],
+      open:[760,.075,.24,"triangle"],
+      page:[500,.04,.18,"sine"]
+    };
+    const [freq,vol,dur,wave] = map[type] || [440,.05,.15,"sine"];
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(80,freq/2), now+dur);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(.001, now+dur);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
-    const now = audioCtx.currentTime;
-    osc.frequency.setValueAtTime(freq,now);
-    gain.gain.setValueAtTime(.06,now);
-    gain.gain.exponentialRampToValueAtTime(.001,now+.2);
     osc.start(now);
-    osc.stop(now+.22);
+    osc.stop(now+dur+.02);
   }catch(e){}
 }
 
+function startBGM(){
+  if(!soundOn || bgmTimer) return;
+  const notes = [392,440,494,587,494,440,392,330];
+  let i = 0;
+  bgmTimer = setInterval(() => {
+    if(!soundOn){
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+      return;
+    }
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(notes[i % notes.length], now);
+      gain.gain.setValueAtTime(.016, now);
+      gain.gain.exponentialRampToValueAtTime(.001, now+.28);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now+.3);
+      i++;
+    }catch(e){}
+  }, 540);
+}
+
+function toggleSound(){
+  soundOn = !soundOn;
+  document.getElementById("soundToggle").textContent = soundOn ? "🔊" : "🔇";
+  if(soundOn){
+    startBGM();
+    sound("button");
+  }else if(bgmTimer){
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+  }
+}
+
+/* utils */
 function randomItem(arr){
   return arr[Math.floor(Math.random()*arr.length)];
 }
