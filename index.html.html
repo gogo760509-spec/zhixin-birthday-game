@@ -6,18 +6,20 @@
 <title>智信生日幸運遊戲機</title>
 <style>
 :root{
-  --bg1:#fff0c4;
-  --bg2:#ffc0a9;
-  --bg3:#ec6f73;
-  --gold:#ffd66b;
-  --gold-deep:#c98725;
-  --cream:#fff8e8;
-  --red:#c63c45;
-  --red2:#ff6f61;
-  --wine:#6d2b2d;
-  --brown:#65391f;
-  --glass:rgba(255,255,255,.38);
-  --shadow:rgba(83,35,18,.28);
+  --cream:#FFF8F2;
+  --milk:#F8E4D5;
+  --peach:#FFD6C7;
+  --pink:#FFD8E8;
+  --pink2:#FFBFD8;
+  --mint:#DDF6EB;
+  --yellow:#FFF4BF;
+  --gold:#FFD76A;
+  --gold2:#F7BE55;
+  --brown:#7A5239;
+  --cocoa:#9A6A4A;
+  --white:rgba(255,255,255,.72);
+  --glass:rgba(255,255,255,.48);
+  --shadow:rgba(154,106,74,.20);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
@@ -27,15 +29,16 @@ html,body{
   overflow:hidden;
   font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   color:var(--brown);
-  background:#f8b4a2;
+  background:var(--cream);
 }
 body{
   height:100vh;
   background:
-    radial-gradient(circle at 12% 10%,rgba(255,255,255,.75),transparent 18%),
-    radial-gradient(circle at 82% 18%,rgba(255,236,165,.7),transparent 20%),
-    radial-gradient(circle at 55% 80%,rgba(255,255,255,.24),transparent 34%),
-    linear-gradient(145deg,var(--bg1),var(--bg2) 45%,var(--bg3));
+    radial-gradient(circle at 15% 12%,rgba(255,255,255,.95),transparent 18%),
+    radial-gradient(circle at 82% 15%,rgba(255,216,232,.68),transparent 22%),
+    radial-gradient(circle at 18% 78%,rgba(221,246,235,.75),transparent 25%),
+    radial-gradient(circle at 82% 78%,rgba(255,244,191,.7),transparent 23%),
+    linear-gradient(145deg,#FFF8F2 0%,#F8E4D5 38%,#FFD6C7 72%,#FFD8E8 100%);
 }
 body::before{
   content:"";
@@ -43,8 +46,8 @@ body::before{
   inset:0;
   pointer-events:none;
   background:
-    linear-gradient(120deg,rgba(255,255,255,.28),transparent 36%,rgba(255,255,255,.12) 62%,transparent),
-    radial-gradient(circle at center,transparent 40%,rgba(100,32,24,.22));
+    radial-gradient(circle at 50% 32%,rgba(255,255,255,.35),transparent 36%),
+    linear-gradient(120deg,rgba(255,255,255,.36),transparent 35%,rgba(255,255,255,.18) 62%,transparent);
   z-index:0;
 }
 button{
@@ -52,16 +55,25 @@ button{
   appearance:none;
   padding:15px 28px;
   border-radius:999px;
-  color:#613417;
+  color:#7A5239;
   font-weight:900;
   font-size:17px;
   letter-spacing:.5px;
-  background:linear-gradient(135deg,#fff5b5 0%,#ffd866 35%,#f3b13a 65%,#fff0a6 100%);
-  box-shadow:0 8px 0 #a96525,0 17px 30px rgba(84,42,16,.28),inset 0 1px 0 rgba(255,255,255,.8);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.65),transparent 42%),
+    linear-gradient(135deg,#FFEAF3 0%,#FFD8E8 42%,#FFBFD8 100%);
+  border:2px solid rgba(255,255,255,.78);
+  box-shadow:
+    0 8px 0 #E8A9BF,
+    0 18px 30px rgba(218,139,165,.22),
+    inset 0 1px 0 rgba(255,255,255,.95);
   cursor:pointer;
 }
-button:active{transform:translateY(5px);box-shadow:0 3px 0 #a96525,0 8px 16px rgba(84,42,16,.22)}
-button:disabled{opacity:.55;filter:grayscale(.3)}
+button:active{
+  transform:translateY(5px);
+  box-shadow:0 3px 0 #E8A9BF,0 8px 16px rgba(218,139,165,.18);
+}
+button:disabled{opacity:.55;filter:grayscale(.25)}
 .page{
   display:none;
   position:relative;
@@ -85,23 +97,26 @@ button:disabled{opacity:.55;filter:grayscale(.3)}
   overflow:auto;
   padding:22px 18px 26px;
   border-radius:34px;
-  background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,246,226,.26));
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:0 24px 55px var(--shadow),inset 0 0 36px rgba(255,255,255,.25);
-  backdrop-filter:blur(16px);
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.70),rgba(255,248,242,.34));
+  border:1.5px solid rgba(255,255,255,.82);
+  box-shadow:
+    0 24px 55px var(--shadow),
+    inset 0 0 38px rgba(255,255,255,.36);
+  backdrop-filter:blur(18px);
 }
 .panel::-webkit-scrollbar{width:0;height:0}
 h1{
   margin:8px 0 12px;
   font-size:28px;
   line-height:1.25;
-  color:#7b2e25;
-  text-shadow:0 2px 0 rgba(255,255,255,.68);
+  color:#9B5D74;
+  text-shadow:0 2px 0 rgba(255,255,255,.78);
 }
 h2{
   margin:8px 0 10px;
   font-size:22px;
-  color:#823226;
+  color:#9B5D74;
 }
 p{
   margin:8px 0;
@@ -118,14 +133,14 @@ p{
   margin:10px auto;
   padding:8px 14px;
   border-radius:999px;
-  color:#73351d;
+  color:#8B5A40;
   font-weight:900;
-  background:rgba(255,246,198,.78);
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:inset 0 0 12px rgba(255,255,255,.45);
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 0 14px rgba(255,255,255,.6),0 8px 18px rgba(154,106,74,.12);
 }
 
-/* decor */
+/* background decor */
 #decor,#fxLayer{
   position:fixed;
   inset:0;
@@ -138,19 +153,21 @@ p{
   position:absolute;
   opacity:.9;
   animation:fall linear infinite;
+  filter:drop-shadow(0 3px 4px rgba(154,106,74,.12));
 }
 @keyframes fall{
   from{transform:translateY(-12vh) rotate(0);opacity:0}
   12%{opacity:1}
-  to{transform:translateY(115vh) rotate(360deg);opacity:.15}
+  to{transform:translateY(115vh) rotate(360deg);opacity:.18}
 }
 .balloon{
   position:absolute;
   width:42px;
   height:54px;
   border-radius:52% 52% 48% 48%;
-  opacity:.78;
+  opacity:.74;
   animation:balloonFloat ease-in-out infinite;
+  box-shadow:inset -8px -8px 16px rgba(154,106,74,.08),inset 7px 7px 12px rgba(255,255,255,.55);
 }
 .balloon::after{
   content:"";
@@ -159,7 +176,7 @@ p{
   top:52px;
   width:1px;
   height:36px;
-  background:rgba(93,49,26,.42);
+  background:rgba(154,106,74,.32);
 }
 @keyframes balloonFloat{
   0%,100%{transform:translateY(0) rotate(-2deg)}
@@ -178,18 +195,18 @@ p{
   width:11px;
   height:11px;
   border-radius:50%;
-  background:#fff4ad;
-  box-shadow:0 0 18px #fff2a8;
-  animation:twinkle .7s infinite alternate;
+  background:#FFF4BF;
+  box-shadow:0 0 18px #FFF4BF;
+  animation:twinkle .8s infinite alternate;
 }
-.light-string span:nth-child(2n){animation-delay:.25s;background:#ffd0c4}
-.light-string span:nth-child(3n){animation-delay:.45s;background:#fff}
-@keyframes twinkle{to{opacity:.35;transform:scale(.72)}}
+.light-string span:nth-child(2n){animation-delay:.25s;background:#FFD8E8;box-shadow:0 0 18px #FFD8E8}
+.light-string span:nth-child(3n){animation-delay:.45s;background:#DDF6EB;box-shadow:0 0 18px #DDF6EB}
+@keyframes twinkle{to{opacity:.38;transform:scale(.72)}}
 
 /* loading */
 .logo-cake{
   font-size:58px;
-  filter:drop-shadow(0 8px 18px rgba(121,56,25,.22));
+  filter:drop-shadow(0 8px 18px rgba(154,106,74,.18));
   animation:logoBounce 1s ease-in-out infinite alternate;
 }
 @keyframes logoBounce{to{transform:translateY(-10px) scale(1.05)}}
@@ -198,8 +215,8 @@ p{
   height:16px;
   border-radius:999px;
   overflow:hidden;
-  background:rgba(255,255,255,.38);
-  border:1px solid rgba(255,255,255,.66);
+  background:rgba(255,255,255,.46);
+  border:1px solid rgba(255,255,255,.78);
   margin:18px 0 4px;
 }
 .progress i{
@@ -207,43 +224,44 @@ p{
   height:100%;
   width:0;
   border-radius:999px;
-  background:linear-gradient(90deg,#fff4a8,#ffd25a,#f0a82c,#fff2a8);
+  background:linear-gradient(90deg,#FFD8E8,#FFF4BF,#DDF6EB,#FFD6C7);
   animation:loadbar 2s ease forwards;
 }
 @keyframes loadbar{to{width:100%}}
 
-/* slot */
+/* toy slot machine */
 .slot-machine{
   position:relative;
   width:min(100%,360px);
   margin:0 auto 16px;
   padding:18px 13px 26px;
-  border-radius:36px;
+  border-radius:40px;
   background:
-    linear-gradient(160deg,#9c2d35,#ff7768 48%,#b6383e 75%,#7c2530);
-  border:9px solid var(--gold);
+    linear-gradient(180deg,rgba(255,255,255,.58),transparent 22%),
+    linear-gradient(160deg,#FFF8F2 0%,#FFD8E8 48%,#FFD6C7 100%);
+  border:9px solid #FFF4BF;
   box-shadow:
-    0 22px 42px rgba(84,35,20,.38),
-    inset 0 0 36px rgba(255,255,255,.24),
-    inset 0 -18px 36px rgba(78,19,20,.22);
+    0 22px 42px rgba(154,106,74,.22),
+    inset 0 0 38px rgba(255,255,255,.55),
+    inset 0 -16px 32px rgba(255,191,216,.20);
 }
 .slot-machine::before{
   content:"";
   position:absolute;
   inset:9px;
-  border-radius:26px;
-  border:2px dashed rgba(255,245,190,.38);
+  border-radius:30px;
+  border:2px dashed rgba(255,255,255,.7);
   pointer-events:none;
 }
 .slot-machine::after{
   content:"";
   position:absolute;
-  left:11%;
-  right:11%;
+  left:13%;
+  right:13%;
   top:13px;
   height:18px;
   border-radius:999px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
   pointer-events:none;
 }
 .machine-lights{
@@ -255,13 +273,13 @@ p{
 }
 .machine-lights span{
   width:12px;height:12px;border-radius:50%;
-  background:#fff2a8;
-  box-shadow:0 0 15px #fff3a8;
+  background:#FFF4BF;
+  box-shadow:0 0 15px #FFF4BF;
   animation:slotLight .65s infinite alternate;
 }
-.machine-lights span:nth-child(2n){animation-delay:.2s}
-.machine-lights span:nth-child(3n){animation-delay:.4s}
-@keyframes slotLight{to{opacity:.35;transform:scale(.65)}}
+.machine-lights span:nth-child(2n){background:#FFD8E8;box-shadow:0 0 15px #FFD8E8;animation-delay:.2s}
+.machine-lights span:nth-child(3n){background:#DDF6EB;box-shadow:0 0 15px #DDF6EB;animation-delay:.4s}
+@keyframes slotLight{to{opacity:.45;transform:scale(.72)}}
 .slot-title{
   position:relative;
   z-index:2;
@@ -269,16 +287,16 @@ p{
   font-weight:950;
   font-size:16px;
   letter-spacing:.5px;
-  color:#fff7c8;
+  color:#9B5D74;
 }
 .reels-frame{
   position:relative;
   z-index:2;
   padding:10px;
-  border-radius:24px;
-  border:5px solid #fff0a4;
-  background:linear-gradient(180deg,#5d211e,#87372e);
-  box-shadow:inset 0 0 20px rgba(0,0,0,.2);
+  border-radius:26px;
+  border:5px solid rgba(255,255,255,.82);
+  background:linear-gradient(180deg,#F8E4D5,#FFF8F2);
+  box-shadow:inset 0 0 20px rgba(154,106,74,.12),0 8px 18px rgba(154,106,74,.12);
 }
 .reels{
   display:grid;
@@ -289,10 +307,10 @@ p{
   position:relative;
   height:130px;
   overflow:hidden;
-  border-radius:18px;
-  background:linear-gradient(#fffdf6,#ffe6c2);
+  border-radius:20px;
+  background:linear-gradient(#FFFFFF,#FFF8F2);
   border:4px solid #fff;
-  box-shadow:inset 0 0 18px rgba(97,45,20,.2),0 8px 14px rgba(0,0,0,.12);
+  box-shadow:inset 0 0 18px rgba(154,106,74,.12),0 8px 14px rgba(154,106,74,.10);
 }
 .reel::before,.reel::after{
   content:"";
@@ -302,8 +320,8 @@ p{
   z-index:3;
   pointer-events:none;
 }
-.reel::before{top:0;background:linear-gradient(rgba(255,255,255,.92),transparent)}
-.reel::after{bottom:0;background:linear-gradient(transparent,rgba(255,255,255,.92))}
+.reel::before{top:0;background:linear-gradient(rgba(255,255,255,.95),transparent)}
+.reel::after{bottom:0;background:linear-gradient(transparent,rgba(255,255,255,.95))}
 .strip{
   position:absolute;
   left:0;
@@ -324,24 +342,25 @@ p{
   width:82px;
   height:102px;
   padding:5px 5px 17px;
-  border-radius:7px;
-  background:#fffaf1;
-  box-shadow:0 7px 12px rgba(70,31,16,.2);
+  border-radius:8px;
+  background:#fffdf8;
+  box-shadow:0 7px 12px rgba(154,106,74,.18);
   transform:rotate(-2deg);
+  border:1px solid rgba(255,255,255,.75);
 }
 .polaroid-mini img{
   width:100%;
   height:74px;
   object-fit:cover;
-  border-radius:4px;
+  border-radius:5px;
   display:block;
-  background:#fff4d8;
+  background:#FFF4BF;
 }
 .polaroid-mini b{
   display:block;
   margin-top:3px;
   font-size:9px;
-  color:#9a6440;
+  color:#B3886C;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
@@ -353,32 +372,36 @@ p{
   width:20px;
   height:98px;
   border-radius:999px;
-  background:#78302a;
-  box-shadow:inset 0 0 8px rgba(255,255,255,.25);
+  background:linear-gradient(#FFD8E8,#FFBFD8);
+  border:2px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 0 8px rgba(255,255,255,.38),0 8px 14px rgba(154,106,74,.12);
 }
 .handle::before{
-  content:"";
+  content:"🍭";
   position:absolute;
-  left:-16px;
-  top:-28px;
-  width:52px;
-  height:52px;
+  left:-19px;
+  top:-34px;
+  width:58px;
+  height:58px;
   border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,#fff,#fff6a7 28%,#ffd450 70%);
-  border:5px solid #7b3028;
-  box-shadow:0 8px 16px rgba(74,28,16,.25);
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  background:radial-gradient(circle at 30% 25%,#fff,#FFF4BF 45%,#FFD8E8);
+  border:5px solid rgba(255,255,255,.88);
+  box-shadow:0 8px 16px rgba(154,106,74,.18);
 }
 .status{
   margin:10px 0;
   font-size:17px;
   font-weight:950;
-  color:#7b3324;
+  color:#8B5A40;
 }
 .win-glow{
   animation:winGlow .35s ease infinite alternate;
 }
 @keyframes winGlow{
-  to{filter:drop-shadow(0 0 30px #fff7a8) brightness(1.18);transform:scale(1.012)}
+  to{filter:drop-shadow(0 0 30px #FFF4BF) brightness(1.08);transform:scale(1.012)}
 }
 .shake{animation:shake .34s ease 3}
 @keyframes shake{
@@ -393,16 +416,18 @@ p{
   100%{transform:scale(1)}
 }
 
-/* gacha */
+/* toy gacha */
 .gacha-machine{
   position:relative;
   width:292px;
   height:326px;
   margin:0 auto 16px;
-  border-radius:38px;
-  background:linear-gradient(160deg,#a92f3a,#ff7767 48%,#963037);
-  border:9px solid var(--gold);
-  box-shadow:0 22px 45px rgba(84,35,20,.34),inset 0 0 36px rgba(255,255,255,.24);
+  border-radius:42px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.58),transparent 24%),
+    linear-gradient(160deg,#FFF8F2 0%,#FFD8E8 52%,#FFD6C7 100%);
+  border:9px solid #FFF4BF;
+  box-shadow:0 22px 45px rgba(154,106,74,.20),inset 0 0 36px rgba(255,255,255,.55);
 }
 .gacha-globe{
   position:absolute;
@@ -412,22 +437,22 @@ p{
   height:160px;
   transform:translateX(-50%);
   border-radius:105px 105px 44px 44px;
-  background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.2));
-  border:6px solid #fff3bb;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.26));
+  border:6px solid rgba(255,255,255,.88);
   overflow:hidden;
-  box-shadow:inset 0 0 25px rgba(255,255,255,.55);
+  box-shadow:inset 0 0 25px rgba(255,255,255,.72),0 8px 18px rgba(154,106,74,.10);
 }
 .gacha-ball{
   position:absolute;
   width:42px;height:42px;border-radius:50%;
-  border:3px solid rgba(255,255,255,.8);
-  box-shadow:0 6px 12px rgba(80,35,16,.18);
+  border:3px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 12px rgba(154,106,74,.14),inset 8px 8px 10px rgba(255,255,255,.35);
 }
-.gacha-ball:nth-child(1){left:22px;top:78px;background:#ff7676}
-.gacha-ball:nth-child(2){left:61px;top:92px;background:#ffd35c}
-.gacha-ball:nth-child(3){left:100px;top:70px;background:#74c4ff}
-.gacha-ball:nth-child(4){left:135px;top:98px;background:#99e27e}
-.gacha-ball:nth-child(5){left:78px;top:42px;background:#c99cff}
+.gacha-ball:nth-child(1){left:22px;top:78px;background:#FFD8E8}
+.gacha-ball:nth-child(2){left:61px;top:92px;background:#FFF4BF}
+.gacha-ball:nth-child(3){left:100px;top:70px;background:#DDF6EB}
+.gacha-ball:nth-child(4){left:135px;top:98px;background:#FFD6C7}
+.gacha-ball:nth-child(5){left:78px;top:42px;background:#E7D7FF}
 .gacha-base{
   position:absolute;
   bottom:31px;
@@ -435,10 +460,10 @@ p{
   width:190px;
   height:123px;
   transform:translateX(-50%);
-  border-radius:31px;
-  background:linear-gradient(#ff7665,#bd3232);
-  border:5px solid #fff0a2;
-  box-shadow:inset 0 -14px 25px rgba(80,22,22,.18);
+  border-radius:34px;
+  background:linear-gradient(#FFEAF3,#FFD8E8 56%,#FFBFD8);
+  border:5px solid rgba(255,255,255,.86);
+  box-shadow:inset 0 -14px 25px rgba(218,139,165,.16),0 8px 16px rgba(154,106,74,.12);
 }
 .knob{
   position:absolute;
@@ -448,10 +473,21 @@ p{
   height:76px;
   transform:translateX(-50%);
   border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,#fff8c2,#ffd050 48%,#d58b25);
-  border:6px solid #743026;
+  background:
+    radial-gradient(circle at 30% 25%,#fff,#FFF4BF 48%,#FFD76A);
+  border:6px solid rgba(255,255,255,.9);
   z-index:4;
-  box-shadow:0 8px 14px rgba(61,24,13,.25);
+  box-shadow:0 8px 14px rgba(154,106,74,.18);
+}
+.knob::after{
+  content:"♡";
+  color:#D98AA8;
+  font-size:28px;
+  font-weight:900;
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
 }
 .gacha-machine.spinning .knob{animation:knobSpin .45s linear infinite}
 .gacha-machine.spinning .gacha-globe{animation:gachaShake .3s ease infinite}
@@ -474,9 +510,9 @@ p{
   height:88px;
   margin:14px auto 4px;
   border-radius:50%;
-  background:linear-gradient(90deg,#ff7979 0 50%,#fff0a8 50% 100%);
+  background:linear-gradient(90deg,#FFD8E8 0 50%,#FFF4BF 50% 100%);
   border:6px solid #fff;
-  box-shadow:0 12px 24px rgba(75,32,14,.22);
+  box-shadow:0 12px 24px rgba(154,106,74,.18),inset 8px 8px 16px rgba(255,255,255,.35);
   cursor:pointer;
   animation:capsuleBounce .75s ease-in-out infinite alternate;
 }
@@ -487,7 +523,7 @@ p{
   left:8%;
   right:8%;
   height:4px;
-  background:rgba(118,53,31,.28);
+  background:rgba(154,106,74,.22);
   transform:translateY(-50%);
   border-radius:999px;
 }
@@ -502,10 +538,11 @@ p{
   display:none;
   margin-top:14px;
   padding:18px 14px;
-  border-radius:28px;
-  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,248,225,.36));
-  border:1px solid rgba(255,255,255,.75);
-  box-shadow:0 18px 36px rgba(92,44,23,.18);
+  border-radius:30px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,248,242,.42));
+  border:1.5px solid rgba(255,255,255,.82);
+  box-shadow:0 18px 36px rgba(154,106,74,.16),inset 0 0 28px rgba(255,255,255,.34);
 }
 .gift-card.show{display:block;animation:giftIn .6s cubic-bezier(.2,.9,.2,1) both}
 @keyframes giftIn{
@@ -525,10 +562,12 @@ p{
 .album-cover{
   position:absolute;
   inset:6px 8px;
-  border-radius:22px;
-  background:linear-gradient(135deg,#9c3138,#e7665b);
-  border:7px solid #ffd66b;
-  box-shadow:0 18px 35px rgba(68,28,15,.25);
+  border-radius:24px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.45),transparent 26%),
+    linear-gradient(135deg,#FFD8E8,#FFD6C7);
+  border:7px solid rgba(255,255,255,.88);
+  box-shadow:0 18px 35px rgba(154,106,74,.18);
   transform-origin:left;
   animation:bookOpen 1.2s ease forwards;
 }
@@ -536,7 +575,7 @@ p{
   content:"OUR MEMORIES";
   position:absolute;
   left:0;right:0;top:48%;
-  color:#fff7c8;
+  color:#9B5D74;
   font-weight:950;
   letter-spacing:1px;
 }
@@ -547,9 +586,10 @@ p{
   top:50%;
   width:232px;
   padding:10px 10px 34px;
-  background:#fffaf1;
-  border-radius:7px;
-  box-shadow:0 15px 30px rgba(75,32,14,.24);
+  background:#fffdf8;
+  border-radius:8px;
+  box-shadow:0 15px 30px rgba(154,106,74,.18);
+  border:1px solid rgba(255,255,255,.85);
   transform:translate(-50%,-50%) rotate(-3deg);
   animation:memoryFloat 2.2s ease-in-out infinite alternate;
 }
@@ -559,13 +599,13 @@ p{
   object-fit:cover;
   display:block;
   border-radius:5px;
-  background:#fff4d8;
+  background:#FFF4BF;
 }
 .memory-card span{
   position:absolute;
   left:0;right:0;bottom:8px;
   font-size:13px;
-  color:#8e5a3b;
+  color:#B3886C;
 }
 @keyframes memoryFloat{
   to{transform:translate(-50%,-52%) rotate(2deg) scale(1.025)}
@@ -579,9 +619,10 @@ p{
   z-index:4;
   width:116px;
   padding:8px 8px 26px;
-  border-radius:6px;
-  background:#fffaf1;
-  box-shadow:0 14px 30px rgba(68,28,15,.25);
+  border-radius:8px;
+  background:#fffdf8;
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 14px 30px rgba(154,106,74,.18);
   transform:rotate(7deg);
   animation:polaroidFloat 3.4s ease-in-out infinite;
 }
@@ -590,14 +631,14 @@ p{
   height:94px;
   object-fit:cover;
   display:block;
-  border-radius:4px;
-  background:#fff4d8;
+  border-radius:5px;
+  background:#FFF4BF;
 }
 .polaroid-float span{
   position:absolute;
   left:0;right:0;bottom:6px;
   font-size:12px;
-  color:#8e5a3b;
+  color:#B3886C;
 }
 @keyframes polaroidFloat{
   0%,100%{transform:rotate(7deg) translateY(0)}
@@ -613,10 +654,10 @@ p{
   padding:12px 16px;
   border-radius:18px;
   transform:translateX(-50%) translateY(-90px);
-  background:linear-gradient(135deg,#fff7c7,#ffd865);
-  color:#6a351a;
+  background:linear-gradient(135deg,#fff,#FFD8E8,#FFF4BF);
+  color:#7A5239;
   font-weight:950;
-  box-shadow:0 12px 28px rgba(72,34,14,.22);
+  box-shadow:0 12px 28px rgba(154,106,74,.18);
   z-index:60;
   opacity:0;
 }
@@ -632,6 +673,7 @@ p{
   z-index:30;
   pointer-events:none;
   animation:confettiFly .95s ease-out forwards;
+  border-radius:6px;
 }
 @keyframes confettiFly{
   to{transform:translate(var(--x),var(--y)) rotate(780deg);opacity:0}
@@ -657,9 +699,9 @@ p{
 @keyframes boom{
   from{box-shadow:0 0 0 #fff;transform:scale(.4);opacity:1}
   to{
-    box-shadow:34px 0 #fff1a8,-34px 0 #ff8a73,0 34px #fff,
-    0 -34px #ffd56b,24px 24px #ff6b6b,-24px -24px #fff,
-    24px -24px #fff2a8,-24px 24px #ffd1c1;
+    box-shadow:34px 0 #FFD8E8,-34px 0 #DDF6EB,0 34px #fff,
+    0 -34px #FFF4BF,24px 24px #FFD6C7,-24px -24px #fff,
+    24px -24px #FFF4BF,-24px 24px #FFD8E8;
     transform:scale(1.55);opacity:0;
   }
 }
@@ -676,12 +718,10 @@ p{
   place-items:center;
   font-size:20px;
 }
-
-/* fallback image style */
 img.broken{
   object-fit:contain!important;
   padding:8px;
-  background:#fff4d8;
+  background:#FFF4BF;
 }
 
 @media (max-height:720px){
@@ -731,7 +771,7 @@ img.broken{
     <h1>🎉 Happy Birthday 智信！</h1>
     <p>今天是你的生日，<br>維柔準備了一點小驚喜。</p>
     <p>想抽生日禮物之前，<br>你必須先完成幸運拉霸挑戰。</p>
-    <p>只要成功拉出今天的幸運照片，<br>就能獲得 <b>🪙×5 生日金幣</b>！</p>
+    <p>只要成功拉出今天的幸運照片，<br>就能獲得 <b>🍪×5 生日代幣</b>！</p>
     <button onclick="go('slot')">開始挑戰</button>
   </div>
 </section>
@@ -751,7 +791,7 @@ img.broken{
       <div class="handle"></div>
     </div>
     <div id="slotStatus" class="status">🎰 剩餘次數：5</div>
-    <p id="slotMsg">拉到三張一樣的幸運照片，就能獲得生日金幣！</p>
+    <p id="slotMsg">拉到三張一樣的幸運照片，就能獲得生日代幣！</p>
     <button id="spinBtn" onclick="spinSlot()">拉一下！</button>
     <button id="toGachaBtn" class="hidden" onclick="go('gachaIntro')">前往扭蛋機</button>
   </div>
@@ -766,8 +806,8 @@ img.broken{
       <div class="gacha-base"></div>
       <div class="knob"></div>
     </div>
-    <h1>金幣已解鎖！</h1>
-    <div class="coin-row">🪙🪙🪙🪙🪙</div>
+    <h1>代幣已解鎖！</h1>
+    <div class="coin-row">🍪🍪🍪🍪🍪</div>
     <p>恭喜！<br>可以開始抽生日禮物了。</p>
     <button onclick="go('gachaGame')">開始抽扭蛋</button>
   </div>
@@ -784,7 +824,7 @@ img.broken{
     </div>
     <div id="coinStatus" class="status"></div>
     <div id="collectStatus" class="badge">🎁 禮物收藏 0/5</div>
-    <button id="coinBtn" onclick="dropCapsule()">投入金幣</button>
+    <button id="coinBtn" onclick="dropCapsule()">投入代幣</button>
 
     <div id="capsuleStage" class="capsule-stage hidden">
       <p>點擊扭蛋打開禮物！</p>
@@ -917,7 +957,7 @@ function go(id){
   document.getElementById(id).classList.add("active");
   sound("button");
   startBGM();
-  if(id === "gachaIntro") toast("🪙 金幣已解鎖！");
+  if(id === "gachaIntro") toast("🍪 代幣已解鎖！");
   if(id === "memory") playMemoryAlbum();
   if(id === "final"){
     createFireworks();
@@ -1008,7 +1048,7 @@ function spinSlot(){
       flyCoins(24);
       toast("🎉 挑戰成功！");
       document.getElementById("slotMsg").innerHTML =
-        "🎉 恭喜！<br>成功拉中今天的幸運照片！<br><br><span style='font-size:28px'>🪙🪙🪙🪙🪙</span><br><b>生日金幣 ×5</b>";
+        "🎉 恭喜！<br>成功拉中今天的幸運照片！<br><br><span style='font-size:28px'>🍪🍪🍪🍪🍪</span><br><b>生日代幣 ×5</b>";
       document.getElementById("spinBtn").classList.add("hidden");
       document.getElementById("toGachaBtn").classList.remove("hidden");
     }else{
@@ -1081,7 +1121,7 @@ function acceptGift(){
 function updateCoins(){
   const coinStatus = document.getElementById("coinStatus");
   const collectStatus = document.getElementById("collectStatus");
-  if(coinStatus) coinStatus.textContent = "剩餘金幣：" + ("🪙".repeat(coins) || "0");
+  if(coinStatus) coinStatus.textContent = "剩餘代幣：" + ("🍪".repeat(coins) || "0");
   if(collectStatus) collectStatus.textContent = `🎁 禮物收藏 ${collected}/${CONFIG.coins}`;
 }
 
@@ -1152,7 +1192,7 @@ function burstConfetti(count=36){
     c.className = "confetti";
     c.style.left = "50vw";
     c.style.top = "46vh";
-    c.style.background = ["#fff1a8","#ff7c7c","#f6c65b","#ffffff","#ffb56b","#ffdbef"][i%6];
+    c.style.background = ["#FFD8E8","#FFF4BF","#DDF6EB","#FFFFFF","#FFD6C7","#E7D7FF"][i%6];
     c.style.setProperty("--x", (Math.random()*310 - 155) + "px");
     c.style.setProperty("--y", (Math.random()*-280 - 35) + "px");
     layer.appendChild(c);
@@ -1165,7 +1205,7 @@ function flyCoins(count=20){
   for(let i=0;i<count;i++){
     const coin = document.createElement("div");
     coin.className = "coin-fx";
-    coin.textContent = "🪙";
+    coin.textContent = "🍪";
     coin.style.left = "50vw";
     coin.style.top = "45vh";
     coin.style.setProperty("--x", (Math.random()*300 - 150) + "px");
